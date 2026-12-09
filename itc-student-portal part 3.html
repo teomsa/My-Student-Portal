@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITC Student Portal & eLMS | Information Technology College</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            itc: {
+              navy: '#002868',
+              dark: '#001845',
+              royal: '#003580',
+              gold: '#D4AF37',
+              goldLight: '#F3E5AB',
+              cream: '#FAF9F6',
+              slate: '#1E293B'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            crest: ['"Cinzel"', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background-color: #F4F6F9; color: #1E293B; }
+    .fade-in { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 40, 104, 0.08);
+    }
+    .ateneo-hero-bg {
+      background: linear-gradient(135deg, rgba(0, 24, 69, 0.94) 0%, rgba(0, 40, 104, 0.88) 60%, rgba(0, 53, 128, 0.92) 100%),
+                  radial-gradient(circle at top right, rgba(212, 175, 55, 0.25), transparent 55%);
+    }
+    .nav-active {
+      background-color: rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #D4AF37;
+      color: #FFFFFF;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="antialiased selection:bg-itc-navy selection:text-white">
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: LOGIN / REGISTRATION / APPROVAL PORTAL                        -->
+  <!-- ===================================================================== -->
+  <div id="auth-view" class="min-h-screen flex flex-col justify-between bg-slate-100">
+    <!-- Top Institutional Bar -->
+    <header class="bg-itc-dark text-white border-b border-itc-gold/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between text-xs tracking-wide">
+        <div class="flex items-center gap-4">
+          <span class="text-itc-gold font-semibold">LUX IN DOMINO • EXCELLENCE IN COMPUTING</span>
+          <span class="hidden md:inline text-slate-300">|</span>
+          <span class="hidden md:inline text-slate-300">Academic Year 2026–2027 • First Semester</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <button onclick="openAdminInboxModal()" class="flex items-center gap-1.5 text-itc-goldLight hover:text-white transition font-medium">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            Registrar Approval Inbox (<span id="pending-badge-top">0</span>)
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Auth Split Container -->
+    <main class="flex-1 flex items-center justify-center p-4 sm:p-8">
+      <div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden shadow-2xl bg-white border border-slate-200">
+        
+        <!-- Left Institutional Brand Column -->
+        <div class="lg:col-span-5 ateneo-hero-bg text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+          <div class="relative z-10">
+            <div class="flex items-center gap-3.5 mb-8">
+              <div class="w-14 h-14 rounded-full bg-white/10 border-2 border-itc-gold flex items-center justify-center shadow-lg">
+                <svg class="w-8 h-8 text-itc-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-crest text-2xl font-bold tracking-wider text-white leading-none">ITC</div>
+                <div class="text-[11px] uppercase tracking-[0.2em] text-itc-gold mt-1">Information Technology College</div>
+              </div>
+            </div>
+
+            <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight mb-4">
+              Integrated Student Information &amp; eLMS Portal
+            </h1>
+            <p class="text-slate-200 text-sm leading-relaxed mb-6">
+              Every newly registered student receives individualized program courses, eLMS modules, pending deliverables, grade records, and an active installment tuition balance.
+            </p>
+
+            <!-- Quick Demo Credential Card -->
+            <div class="bg-white/10 border border-white/15 rounded-xl p-4 backdrop-blur-sm">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-itc-gold">Verified Student Account</span>
+                <button type="button" onclick="autofillMatthew()" class="text-xs bg-itc-gold text-itc-dark font-semibold px-2.5 py-1 rounded hover:bg-amber-300 transition">
+                  Autofill Login
+                </button>
+              </div>
+              <p class="text-xs text-slate-200 font-mono">User: matthew.yao@itc.student.edu.ph</p>
+              <p class="text-xs text-slate-200 font-mono">Pass: 123123123</p>
+            </div>
+          </div>
+
+          <div class="relative z-10 mt-8 pt-6 border-t border-white/15 text-xs text-slate-300 flex items-center justify-between">
+            <span>Office of the University Registrar</span>
+            <span class="text-itc-gold">ITC Manila Campus</span>
+          </div>
+        </div>
+
+        <!-- Right Interactive Auth Forms Column -->
+        <div class="lg:col-span-7 p-8 sm:p-10 bg-white flex flex-col justify-center">
+          <!-- Mode Tabs -->
+          <div class="flex border-b border-slate-200 mb-6 gap-6">
+            <button id="tab-login" onclick="switchAuthTab('login')" class="pb-3 text-sm font-semibold border-b-2 border-itc-navy text-itc-navy transition">
+              Student Sign In
+            </button>
+            <button id="tab-register" onclick="switchAuthTab('register')" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-itc-navy transition">
+              Register via Gmail
+            </button>
+            <button id="tab-check" onclick="switchAuthTab('check')" class="pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-itc-navy transition">
+              Check Account Status
+            </button>
+          </div>
+
+          <!-- FORM A: LOGIN -->
+          <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4 fade-in">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-itc-navy">Welcome Back, Atenista-ITCian</h2>
+              <p class="text-xs text-slate-500 mt-1">Sign in with your ITC institutional email or approved Gmail address.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Email Address</label>
+              <input id="login-email" type="email" required placeholder="matthew.yao@itc.student.edu.ph"
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itc-navy focus:border-itc-navy outline-none text-sm transition" />
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600">Password</label>
+                <button type="button" onclick="autofillMatthew()" class="text-xs text-itc-royal hover:underline">Use Matthew Yao preset</button>
+              </div>
+              <input id="login-password" type="password" required placeholder="•••••••••"
+                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itc-navy focus:border-itc-navy outline-none text-sm transition" />
+            </div>
+
+            <div id="login-error" class="hidden p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700"></div>
+
+            <button type="submit" class="w-full bg-itc-navy hover:bg-itc-royal text-white font-semibold py-3 rounded-lg shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+              <span>Sign In to ITC Portal</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </form>
+
+          <!-- FORM B: REGISTER NEW STUDENT VIA GMAIL -->
+          <form id="form-register" onsubmit="handleRegister(event)" class="space-y-4 hidden fade-in">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-itc-navy">New Student Gmail Registration</h2>
+              <p class="text-xs text-slate-500 mt-1">
+                Creates a brand-new student ledger with program-specific subjects, eLMS modules, pending tasks, grades, and unpaid balance, then sends approval mail to <span class="font-mono text-itc-navy font-semibold">tsm.azrael1128@gmail.com</span>.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Full Name</label>
+                <input id="reg-name" type="text" required placeholder="e.g., Sophia Mendoza"
+                  class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itc-navy outline-none text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Degree Program</label>
+                <select id="reg-program" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itc-navy outline-none text-sm bg-white">
+                  <option value="BS Computer Science">BS Computer Science</option>
+                  <option value="BS Information Technology">BS Information Technology</option>
+                  <option value="BS Management Information Systems">BS Management Info Systems</option>
+                  <option value="BS Data Science & Analytics">BS Data Science &amp; Analytics</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Year Level</label>
+                <select id="reg-year" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itc-navy outline-none text-sm bg-white">
+                  <option value="1st Year">1st Year (Freshman)</option>
+                  <option value="2nd Year">2nd Year (Sophomore)</option>
+                  <option value="3rd Year">3rd Year (Junior)</option>
+                  <option value="4th Year">4th Year (Senior)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Initial Downpayment</label>
+                <select id="reg-payment-plan" class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itc-navy outline-none text-sm bg-white">
+                  <option value="downpayment">Downpayment Paid (₱20,000 Paid • Balance Due)</option>
+                  <option value="unpaid">Unpaid Assessment (₱0 Paid • Full Balance Due)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Personal Gmail Address</label>
+              <input id="reg-email" type="email" required placeholder="yourname@gmail.com"
+                class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itc-navy outline-none text-sm" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Create Portal Password</label>
+              <input id="reg-password" type="password" required minlength="6" placeholder="Minimum 6 characters"
+                class="w-full px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itc-navy outline-none text-sm" />
+            </div>
+
+            <div class="p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <div>
+                Generates a unique student record (Enrolled Subjects, eLMS Modules, Pending Tasks, Grades &amp; Unsettled Tuition Balance) and notifies <strong>tsm.azrael1128@gmail.com</strong>.
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-itc-navy hover:bg-itc-royal text-white font-semibold py-2.5 rounded-lg shadow transition">
+              Register, Generate Records &amp; Send Approval Mail
+            </button>
+          </form>
+
+          <!-- FORM C: CHECK ACCOUNT STATUS & DIRECTORY -->
+          <div id="form-check" class="space-y-4 hidden fade-in">
+            <div>
+              <h2 class="font-serif text-2xl font-bold text-itc-navy">Check Account Approval Status</h2>
+              <p class="text-xs text-slate-500 mt-1">Verify whether a newly registered Gmail account has been approved by <span class="font-mono">tsm.azrael1128@gmail.com</span>.</p>
+            </div>
+
+            <div class="flex gap-2">
+              <input id="check-email-input" type="email" placeholder="Enter registered Gmail or ITC email..."
+                class="flex-1 px-3.5 py-2 rounded-lg border border-slate-300 focus:ring-2 focus:ring-itc-navy outline-none text-sm" />
+              <button type="button" onclick="checkAccountStatus()" class="bg-itc-navy text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-itc-royal transition">
+                Check
+              </button>
+            </div>
+
+            <div id="check-result-box" class="hidden p-4 rounded-xl border text-sm"></div>
+
+            <div class="pt-2">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Registered Student Accounts</span>
+                <button type="button" onclick="openAdminInboxModal()" class="text-xs font-semibold text-itc-royal hover:underline">
+                  Open tsm.azrael1128@gmail.com Inbox →
+                </button>
+              </div>
+              <div id="accounts-directory-list" class="max-h-44 overflow-y-auto divide-y divide-slate-100 border border-slate-200 rounded-lg"></div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+      © 2026 Information Technology College (ITC) • Inspired by Ateneo Academic Systems • All Rights Reserved
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: MAIN AUTHENTICATED STUDENT PORTAL                             -->
+  <!-- ===================================================================== -->
+  <div id="portal-view" class="hidden min-h-screen flex flex-col lg:flex-row">
+    
+    <!-- Mobile Header -->
+    <div class="lg:hidden bg-itc-navy text-white px-4 py-3 flex items-center justify-between sticky top-0 z-30 shadow-md">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-full border border-itc-gold flex items-center justify-center font-crest font-bold text-itc-gold text-sm">ITC</div>
+        <span class="font-serif font-bold tracking-wide">ITC Student Portal</span>
+      </div>
+      <button onclick="toggleMobileSidebar()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="portal-sidebar" class="hidden lg:flex flex-col w-72 bg-itc-dark text-white shrink-0 sticky top-0 h-screen z-20 shadow-xl">
+      <div class="p-6 border-b border-white/10 flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-itc-navy border-2 border-itc-gold flex items-center justify-center shrink-0">
+          <span class="font-crest font-bold text-itc-gold text-base">ITC</span>
+        </div>
+        <div>
+          <div class="font-crest font-bold text-lg tracking-wider leading-none">ITC PORTAL</div>
+          <div class="text-[10px] uppercase tracking-widest text-itc-gold mt-1">Student &amp; eLMS Suite</div>
+        </div>
+      </div>
+
+      <!-- Student Mini Profile -->
+      <div class="p-5 border-b border-white/10 bg-itc-navy/40">
+        <div class="flex items-center gap-3">
+          <div id="sidebar-avatar" class="w-10 h-10 rounded-full bg-itc-gold text-itc-dark font-bold flex items-center justify-center text-sm shrink-0">
+            MY
+          </div>
+          <div class="min-w-0">
+            <div id="sidebar-student-name" class="font-semibold text-sm truncate">Matthew Yao</div>
+            <div id="sidebar-student-id" class="text-xs text-itc-goldLight font-mono">ID: 2026-10482</div>
+          </div>
+        </div>
+        <div id="sidebar-student-program" class="mt-2.5 text-[11px] text-slate-300 truncate">BS Computer Science • 3rd Year</div>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="flex-1 py-4 space-y-1 overflow-y-auto">
+        <button onclick="navigatePortal('dashboard')" id="nav-dashboard" class="nav-btn nav-active w-full flex items-center gap-3 px-6 py-3 text-sm font-medium text-slate-200 hover:bg-white/10 transition">
+          <svg class="w-5 h-5 text-itc-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          <span>Dashboard / Home</span>
+        </button>
+
+        <button onclick="navigatePortal('elms')" id="nav-elms" class="nav-btn w-full flex items-center gap-3 px-6 py-3 text-sm font-medium text-slate-200 hover:bg-white/10 transition">
+          <svg class="w-5 h-5 text-itc-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>eLMS Management</span>
+        </button>
+
+        <button onclick="navigatePortal('grades')" id="nav-grades" class="nav-btn w-full flex items-center gap-3 px-6 py-3 text-sm font-medium text-slate-200 hover:bg-white/10 transition">
+          <svg class="w-5 h-5 text-itc-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Grades &amp; QPI</span>
+        </button>
+
+        <button onclick="navigatePortal('subjects')" id="nav-subjects" class="nav-btn w-full flex items-center gap-3 px-6 py-3 text-sm font-medium text-slate-200 hover:bg-white/10 transition">
+          <svg class="w-5 h-5 text-itc-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+          <span>Enrolled Subjects</span>
+        </button>
+
+        <button onclick="navigatePortal('tuition')" id="nav-tuition" class="nav-btn w-full flex items-center gap-3 px-6 py-3 text-sm font-medium text-slate-200 hover:bg-white/10 transition">
+          <svg class="w-5 h-5 text-itc-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+          <span>Tuition / Balance</span>
+        </button>
+      </nav>
+
+      <!-- Bottom Actions -->
+      <div class="p-4 border-t border-white/10 space-y-2">
+        <button onclick="openAdminInboxModal()" class="w-full flex items-center justify-between px-3.5 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-xs text-itc-goldLight transition">
+          <span>Registrar Inbox</span>
+          <span id="pending-badge-side" class="bg-itc-gold text-itc-dark font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <button onclick="handleLogout()" class="w-full flex items-center gap-2.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-red-300 hover:bg-red-500/10 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          <span>Sign Out</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Context Bar -->
+      <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-10">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-itc-royal">Information Technology College • AY 2026–2027</div>
+          <h2 id="page-title" class="font-serif text-2xl font-bold text-itc-navy">Student Dashboard</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="topbar-balance-pill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
+            Balance Due
+          </span>
+          <div id="topbar-email" class="text-xs font-mono text-slate-500 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200">
+            matthew.yao@itc.student.edu.ph
+          </div>
+        </div>
+      </header>
+
+      <!-- Dynamic Section Container -->
+      <main id="portal-content" class="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6"></main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: REGISTRAR APPROVAL INBOX (tsm.azrael1128@gmail.com)            -->
+  <!-- ===================================================================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="bg-itc-navy text-white px-6 py-4 flex items-center justify-between">
+        <div>
+          <div class="text-[11px] uppercase tracking-widest text-itc-gold font-semibold">Simulated Registrar Mail Client</div>
+          <h3 class="font-serif text-lg font-bold">Inbox: tsm.azrael1128@gmail.com</h3>
+        </div>
+        <button onclick="closeAdminInboxModal()" class="text-slate-300 hover:text-white p-1">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-200">
+          Each Gmail student registration creates a dedicated academic &amp; financial ledger and sends an approval request here. Click <strong>Approve Login</strong> to activate their portal access.
+        </p>
+        <div id="admin-inbox-list" class="space-y-3"></div>
+      </div>
+      <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-end">
+        <button onclick="closeAdminInboxModal()" class="px-4 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-semibold">Close Inbox</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL: MODULE / ASSIGNMENT / SYLLABUS / PAYMENT DETAILS               -->
+  <!-- ===================================================================== -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="bg-itc-navy text-white px-6 py-4 flex items-center justify-between">
+        <h3 id="detail-modal-title" class="font-serif text-lg font-bold">Details</h3>
+        <button onclick="closeDetailModal()" class="text-slate-300 hover:text-white p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="detail-modal-body" class="p-6 max-h-[75vh] overflow-y-auto text-sm text-slate-700 space-y-4"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // PROGRAM CURRICULUM TEMPLATES & DYNAMIC RECORD GENERATOR
+    // =========================================================================
+    const APPROVER_EMAIL = 'tsm.azrael1128@gmail.com';
+
+    const PROGRAM_TEMPLATES = {
+      'BS Computer Science': {
+        honors: "Dean's First Honors List",
+        cumulativeQPI: '3.82',
+        subjects: [
+          { code: 'CS 311', title: 'Design and Analysis of Algorithms', units: 3, schedule: 'MWF 09:00 AM – 10:00 AM', room: 'CTC-304', instructor: 'Dr. Rafael Mendoza', grade: '3.75', percentage: '94%', syllabus: 'Asymptotic notation, divide-and-conquer, dynamic programming, greedy algorithms, graph traversals, and NP-completeness.' },
+          { code: 'IT 314', title: 'Enterprise Web & Cloud Architecture', units: 3, schedule: 'TTh 10:30 AM – 12:00 PM', room: 'SEC-A201', instructor: 'Prof. Camille Santos-Reyes', grade: '4.00', percentage: '97%', syllabus: 'Distributed microservices, REST/GraphQL APIs, container orchestration, serverless computing, and cloud security.' },
+          { code: 'CS 315', title: 'Database Management Systems II', units: 3, schedule: 'MWF 01:00 PM – 02:00 PM', room: 'F-208', instructor: 'Engr. Lorenzo Villanueva', grade: '3.50', percentage: '91%', syllabus: 'Query optimization, transaction concurrency control, indexing structures, NoSQL document stores, and replication.' },
+          { code: 'HUM 202', title: 'Ethics in Artificial Intelligence & Society', units: 3, schedule: 'TTh 02:00 PM – 03:30 PM', room: 'BEL-112', instructor: 'Fr. Gabriel Navarro, SJ', grade: '4.00', percentage: '96%', syllabus: 'Algorithmic fairness, data privacy, moral agency in autonomous systems, and Ignatian discernment in technology.' },
+          { code: 'PE 103', title: 'Archery & Mindful Focus', units: 2, schedule: 'Sat 08:00 AM – 10:00 AM', room: 'Moro Lorenzo Field', instructor: 'Coach Katrina Alcantara', grade: '4.00', percentage: '98%', syllabus: 'Olympic recurve fundamentals, posture alignment, breathing discipline, and tournament scoring.' }
+        ],
+        pastGrades: [
+          { code: 'CS 221', title: 'Data Structures & Abstractions', units: 3, grade: '3.75', remarks: 'Passed' },
+          { code: 'CS 222', title: 'Computer Organization & Assembly', units: 3, grade: '3.50', remarks: 'Passed' },
+          { code: 'MATH 210', title: 'Linear Algebra for Computing', units: 3, grade: '3.75', remarks: 'Passed' },
+          { code: 'FIL 12', title: 'Retorika at Diskursong Pilipino', units: 3, grade: '4.00', remarks: 'Passed' }
+        ],
+        modules: [
+          { id: 'mod-1', course: 'CS 311', week: 'Week 11', title: 'Dynamic Programming: Memoization & Tabulation', summary: 'Covers Bellman optimality, knapsack variants, longest common subsequence, and state-space compression.', readings: 'CLRS Chapter 15 • Lecture Slides #11 (PDF)', completed: false },
+          { id: 'mod-2', course: 'IT 314', week: 'Week 11', title: 'Zero-Trust Authentication & OAuth 2.1 Flows', summary: 'Implementing PKCE, short-lived JWTs, refresh token rotation, and role-based access control.', readings: 'RFC 9700 Security Best Practices • Lab Guide #08', completed: false },
+          { id: 'mod-3', course: 'CS 315', week: 'Week 12', title: 'Distributed Consensus: Raft & Two-Phase Commit', summary: 'Leader election, log replication, fault tolerance, and handling network partitions across nodes.', readings: 'Ongaro & Ousterhout (2014) • Interactive Cluster Sim', completed: false }
+        ],
+        assignments: [
+          { id: 'asg-1', course: 'CS 311', title: 'Problem Set 4: Graph Shortest Paths & Network Flow', due: 'Dec 14, 2026 • 11:59 PM', points: '100 pts', status: 'Pending' },
+          { id: 'asg-2', course: 'IT 314', title: 'Microservice Deployment Capstone Milestone 2', due: 'Dec 16, 2026 • 05:00 PM', points: '150 pts', status: 'Pending' },
+          { id: 'asg-3', course: 'CS 315', title: 'Lab 6: B+ Tree Index Performance Benchmark', due: 'Dec 18, 2026 • 11:59 PM', points: '100 pts', status: 'Pending' }
+        ]
+      },
+      'BS Information Technology': {
+        honors: "Dean's Second Honors List",
+        cumulativeQPI: '3.68',
+        subjects: [
+          { code: 'IT 211', title: 'Systems Administration & Linux Infrastructure', units: 3, schedule: 'MWF 10:00 AM – 11:00 AM', room: 'CTC-202', instructor: 'Engr. Marco Tolentino', grade: '3.75', percentage: '93%', syllabus: 'Shell scripting, systemd services, container runtimes, network hardening, and automated backups.' },
+          { code: 'IT 215', title: 'Human-Computer Interaction & UI Systems', units: 3, schedule: 'TTh 09:00 AM – 10:30 AM', room: 'SEC-B104', instructor: 'Prof. Clarissa Dizon', grade: '4.00', percentage: '96%', syllabus: 'Usability heuristics, accessible design systems, user research workflows, and interactive prototyping.' },
+          { code: 'NET 204', title: 'Enterprise Networking & Routing Protocols', units: 3, schedule: 'MWF 02:00 PM – 03:00 PM', room: 'CTC-401', instructor: 'Engr. Paolo Bautista', grade: '3.50', percentage: '90%', syllabus: 'VLAN segmentation, OSPF/BGP dynamic routing, firewall policies, and SD-WAN observability.' },
+          { code: 'THEO 111', title: 'Foundations of Moral & Social Discernment', units: 3, schedule: 'TTh 01:00 PM – 02:30 PM', room: 'BEL-205', instructor: 'Dr. Teresa Magbanua', grade: '3.75', percentage: '94%', syllabus: 'Catholic social teaching, ethical leadership in digital enterprises, and community engagement.' }
+        ],
+        pastGrades: [
+          { code: 'IT 102', title: 'Object-Oriented Programming', units: 3, grade: '3.75', remarks: 'Passed' },
+          { code: 'IT 104', title: 'Web Standards & Responsive Design', units: 3, grade: '3.75', remarks: 'Passed' },
+          { code: 'MATH 105', title: 'Discrete Mathematics for IT', units: 3, grade: '3.50', remarks: 'Passed' }
+        ],
+        modules: [
+          { id: 'it-m1', course: 'IT 211', week: 'Week 11', title: 'Automated Infrastructure with Ansible & Docker', summary: 'Declarative server provisioning, YAML playbooks, and zero-downtime rolling updates.', readings: 'ITC SysAdmin Handbook Ch. 9', completed: false },
+          { id: 'it-m2', course: 'IT 215', week: 'Week 11', title: 'WCAG 2.2 Accessibility & Cognitive Load', summary: 'Keyboard navigation traps, ARIA landmarks, and contrast verification in modern web portals.', readings: 'W3C Accessibility Guidelines • Lab #07', completed: false },
+          { id: 'it-m3', course: 'NET 204', week: 'Week 12', title: 'Zero-Trust Perimeter & WireGuard VPN Tunnels', summary: 'Cryptographic key exchange, split-tunneling, and packet inspection.', readings: 'Cisco Enterprise Lab Manual #10', completed: false }
+        ],
+        assignments: [
+          { id: 'it-a1', course: 'IT 211', title: 'Lab 5: Hardened Nginx Reverse Proxy & TLS Setup', due: 'Dec 13, 2026 • 11:59 PM', points: '100 pts', status: 'Pending' },
+          { id: 'it-a2', course: 'IT 215', title: 'Usability Audit & Figma Interactive Prototype', due: 'Dec 15, 2026 • 06:00 PM', points: '120 pts', status: 'Pending' },
+          { id: 'it-a3', course: 'NET 204', title: 'Packet Tracer Multi-Branch OSPF Topology', due: 'Dec 17, 2026 • 11:59 PM', points: '100 pts', status: 'Pending' }
+        ]
+      },
+      'BS Management Information Systems': {
+        honors: "Dean's First Honors List",
+        cumulativeQPI: '3.79',
+        subjects: [
+          { code: 'MIS 301', title: 'Enterprise Resource Planning & Business Process', units: 3, schedule: 'TTh 09:00 AM – 10:30 AM', room: 'SOM-204', instructor: 'Prof. Victoria Lim-Chua', grade: '4.00', percentage: '96%', syllabus: 'SAP/ERP modules, supply chain workflows, BPMN 2.0 modeling, and digital transformation ROI.' },
+          { code: 'MIS 308', title: 'IT Governance, Risk & Compliance (COBIT)', units: 3, schedule: 'MWF 11:00 AM – 12:00 PM', room: 'SOM-302', instructor: 'Atty. Gregorio Soriano', grade: '3.75', percentage: '94%', syllabus: 'ISO/IEC 27001, Philippine Data Privacy Act compliance, IT audit controls, and vendor risk.' },
+          { code: 'FIN 201', title: 'Managerial Finance & Technology Valuation', units: 3, schedule: 'TTh 02:00 PM – 03:30 PM', room: 'SOM-108', instructor: 'Dr. Eduardo Panganiban', grade: '3.75', percentage: '93%', syllabus: 'Capital budgeting, SaaS unit economics, TCO analysis, and financial statement forecasting.' },
+          { code: 'DS 202', title: 'Business Intelligence & Executive Dashboards', units: 3, schedule: 'MWF 01:00 PM – 02:00 PM', room: 'CTC-208', instructor: 'Prof. Nadine Alcaraz', grade: '3.75', percentage: '95%', syllabus: 'Dimensional data warehousing, ETL pipelines, KPI scorecards, and predictive forecasting.' }
+        ],
+        pastGrades: [
+          { code: 'MIS 201', title: 'Systems Analysis & Design', units: 3, grade: '4.00', remarks: 'Passed' },
+          { code: 'ACCT 111', title: 'Financial Accounting Principles', units: 3, grade: '3.50', remarks: 'Passed' },
+          { code: 'ECON 102', title: 'Macroeconomics & Digital Markets', units: 3, grade: '3.75', remarks: 'Passed' }
+        ],
+        modules: [
+          { id: 'mis-m1', course: 'MIS 301', week: 'Week 11', title: 'Order-to-Cash & Procure-to-Pay Automation', summary: 'Mapping cross-functional enterprise workflows and eliminating operational bottlenecks.', readings: 'ITC SOM Case Study #14', completed: false },
+          { id: 'mis-m2', course: 'MIS 308', week: 'Week 12', title: 'NPC Privacy Impact Assessments & Breach Response', summary: 'Statutory compliance checklists under RA 10173 for enterprise student and customer portals.', readings: 'NPC Advisory 2026-02 • Lecture Notes', completed: false }
+        ],
+        assignments: [
+          { id: 'mis-a1', course: 'MIS 301', title: 'BPMN 2.0 Process Re-engineering Blueprint', due: 'Dec 14, 2026 • 11:59 PM', points: '100 pts', status: 'Pending' },
+          { id: 'mis-a2', course: 'DS 202', title: 'Executive Revenue & Churn BI Scorecard', due: 'Dec 17, 2026 • 05:00 PM', points: '150 pts', status: 'Pending' }
+        ]
+      },
+      'BS Data Science & Analytics': {
+        honors: "Dean's First Honors List",
+        cumulativeQPI: '3.86',
+        subjects: [
+          { code: 'DS 310', title: 'Statistical Machine Learning & Deep Neural Nets', units: 3, schedule: 'TTh 10:30 AM – 12:00 PM', room: 'SEC-C301', instructor: 'Dr. Bianca Villareal', grade: '4.00', percentage: '97%', syllabus: 'Regularized regression, ensemble trees, gradient boosting, transformer architectures, and model calibration.' },
+          { code: 'DS 314', title: 'Big Data Engineering & Spark Pipelines', units: 3, schedule: 'MWF 10:00 AM – 11:00 AM', room: 'CTC-306', instructor: 'Engr. Hector Ocampo', grade: '3.75', percentage: '94%', syllabus: 'Distributed dataframes, Parquet columnar storage, streaming Kafka ingestion, and feature stores.' },
+          { code: 'MATH 304', title: 'Stochastic Processes & Bayesian Inference', units: 3, schedule: 'MWF 01:00 PM – 02:00 PM', room: 'SEC-A305', instructor: 'Dr. Ramon De Guzman', grade: '3.75', percentage: '93%', syllabus: 'Markov chains, Monte Carlo sampling, conjugate priors, and probabilistic graphical models.' },
+          { code: 'HUM 202', title: 'Ethics in Artificial Intelligence & Society', units: 3, schedule: 'TTh 02:00 PM – 03:30 PM', room: 'BEL-112', instructor: 'Fr. Gabriel Navarro, SJ', grade: '4.00', percentage: '96%', syllabus: 'Algorithmic fairness, data privacy, moral agency in autonomous systems, and Ignatian discernment.' }
+        ],
+        pastGrades: [
+          { code: 'DS 205', title: 'Exploratory Data Analysis & Visualization', units: 3, grade: '4.00', remarks: 'Passed' },
+          { code: 'MATH 210', title: 'Linear Algebra for Computing', units: 3, grade: '3.75', remarks: 'Passed' },
+          { code: 'CS 221', title: 'Data Structures & Abstractions', units: 3, grade: '3.75', remarks: 'Passed' }
+        ],
+        modules: [
+          { id: 'ds-m1', course: 'DS 310', week: 'Week 11', title: 'Attention Mechanisms & Fine-Tuning Embeddings', summary: 'Scaled dot-product attention, LoRA parameter-efficient tuning, and evaluation benchmarks.', readings: 'Vaswani et al. • Jupyter Notebook #11', completed: false },
+          { id: 'ds-m2', course: 'DS 314', week: 'Week 12', title: 'Delta Lake ACID Transactions at Petabyte Scale', summary: 'Schema evolution, time-travel queries, and partition pruning in distributed lakehouses.', readings: 'ITC Data Eng Lab #09', completed: false }
+        ],
+        assignments: [
+          { id: 'ds-a1', course: 'DS 310', title: 'Kaggle-Style Credit Default Calibration Competition', due: 'Dec 14, 2026 • 11:59 PM', points: '150 pts', status: 'Pending' },
+          { id: 'ds-a2', course: 'MATH 304', title: 'MCMC Posterior Sampling Problem Set 5', due: 'Dec 16, 2026 • 05:00 PM', points: '100 pts', status: 'Pending' }
+        ]
+      }
+    };
+
+    function createStudentAcademicRecord(program, paymentPlan = 'downpayment', customPaid = null) {
+      const tpl = JSON.parse(JSON.stringify(PROGRAM_TEMPLATES[program] || PROGRAM_TEMPLATES['BS Computer Science']));
+      const totalUnits = tpl.subjects.reduce((sum, s) => sum + s.units, 0);
+      const tuitionFee = totalUnits * 3450.00;
+      const labFee = 8500.00;
+      const libraryFee = 4200.00;
+      const athleticsFee = 4950.00;
+      const regFee = 2500.00;
+      const totalAssessment = tuitionFee + labFee + libraryFee + athleticsFee + regFee;
+
+      const paidAmount = customPaid !== null
+        ? customPaid
+        : (paymentPlan === 'unpaid' ? 0.00 : 20000.00);
+
+      const remaining = Math.max(0, totalAssessment - paidAmount);
+      const thirdInstallment = Math.max(0, totalAssessment - 40000.00);
+
+      return {
+        honors: tpl.honors,
+        cumulativeQPI: tpl.cumulativeQPI,
+        subjects: tpl.subjects,
+        pastGrades: tpl.pastGrades,
+        modules: tpl.modules,
+        assignments: tpl.assignments,
+        announcements: [
+          {
+            tag: 'REGISTRAR',
+            title: '1st Semester Final Examination Schedule Released',
+            date: 'Dec 08, 2026',
+            body: 'Final exams run from December 16 to December 21, 2026. Ensure all library and tuition balances are settled prior to permit download.'
+          },
+          {
+            tag: 'FINANCE',
+            title: '3rd Installment Tuition Settlement Reminder',
+            date: 'Dec 07, 2026',
+            body: 'Students with remaining balances are advised to settle on or before December 14, 2026 via the ITC Online Tuition Gateway.'
+          },
+          {
+            tag: 'CAMPUS LIFE',
+            title: 'ITC Christmas Lighting & Ignatian Solidarity Night',
+            date: 'Dec 05, 2026',
+            body: 'Join the ITC community at the Bellarmine-ITC Quad this Thursday evening at 6:00 PM.'
+          }
+        ],
+        tuition: {
+          totalAssessment,
+          paidAmount,
+          breakdown: [
+            { item: `Tuition Fee (${totalUnits} Units @ ₱3,450.00)`, amount: tuitionFee },
+            { item: 'Computer & Cloud Laboratory Fee', amount: labFee },
+            { item: 'Library, eLMS & Digital Journals', amount: libraryFee },
+            { item: 'Athletics, Medical & Student Activity Fee', amount: athleticsFee },
+            { item: 'Registration & Campus Development Fee', amount: regFee }
+          ],
+          installments: [
+            {
+              term: '1st Installment (Enrollment Downpayment)',
+              due: 'Aug 10, 2026',
+              amount: 20000.00,
+              status: paidAmount >= 20000 ? 'Paid' : 'Unpaid / Overdue'
+            },
+            {
+              term: '2nd Installment (Midterm Assessment)',
+              due: 'Oct 15, 2026',
+              amount: 20000.00,
+              status: paidAmount >= 40000 ? 'Paid' : 'Unpaid / Due'
+            },
+            {
+              term: '3rd Installment (Final Clearance)',
+              due: 'Dec 14, 2026',
+              amount: thirdInstallment,
+              status: remaining === 0 ? 'Paid' : 'Not Yet Paid'
+            }
+          ]
+        }
+      };
+    }
+
+    const DEFAULT_USERS = [
+      {
+        id: '2026-10482',
+        name: 'Matthew Yao',
+        email: 'matthew.yao@itc.student.edu.ph',
+        password: '123123123',
+        program: 'BS Computer Science',
+        yearLevel: '3rd Year',
+        status: 'approved',
+        registeredAt: '2026-08-01 08:30 AM',
+        academicRecord: createStudentAcademicRecord('BS Computer Science', 'downpayment', 45000.00)
+      }
+    ];
+
+    // Load and migrate any older saved users so every user owns an individualized academicRecord
+    let rawUsers = JSON.parse(localStorage.getItem('itc_portal_users_v2')) || DEFAULT_USERS;
+    let users = rawUsers.map(u => {
+      if (!u.academicRecord) {
+        u.academicRecord = createStudentAcademicRecord(u.program || 'BS Computer Science', 'downpayment');
+      }
+      return u;
+    });
+
+    let currentUserId = localStorage.getItem('itc_portal_current_user_id') || null;
+    let currentTab = 'dashboard';
+    let selectedSemester = '1st Sem AY 2026-2027';
+    let subjectViewMode = 'cards';
+
+    function getActiveUser() {
+      return users.find(u => u.id === currentUserId) || null;
+    }
+
+    function saveUsers() {
+      localStorage.setItem('itc_portal_users_v2', JSON.stringify(users));
+      updatePendingBadges();
+      renderAccountsDirectory();
+    }
+
+    function showToast(title, message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'border-itc-navy bg-white text-slate-800',
+        success: 'border-emerald-600 bg-white text-slate-800',
+        warning: 'border-amber-500 bg-white text-slate-800',
+        error: 'border-red-600 bg-white text-slate-800'
+      };
+      const badgeColors = {
+        info: 'bg-itc-navy text-white',
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-500 text-white',
+        error: 'bg-red-600 text-white'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto border-l-4 ${colors[type]} p-4 rounded-xl shadow-xl border border-slate-200 fade-in`;
+      el.innerHTML = `
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${badgeColors[type]} mb-1">${title}</span>
+            <p class="text-xs text-slate-600 leading-relaxed">${message}</p>
+          </div>
+          <button onclick="this.parentElement.parentElement.remove()" class="text-slate-400 hover:text-slate-600 text-xs font-bold">✕</button>
+        </div>
+      `;
+      container.appendChild(el);
+      setTimeout(() => { if (el.parentElement) el.remove(); }, 5500);
+    }
+
+    // =========================================================================
+    // AUTHENTICATION, GMAIL REGISTRATION & ADMIN APPROVAL FLOW
+    // =========================================================================
+    function switchAuthTab(tab) {
+      ['login', 'register', 'check'].forEach(t => {
+        document.getElementById(`form-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`tab-${t}`);
+        btn.classList.remove('border-itc-navy', 'text-itc-navy');
+        btn.classList.add('border-transparent', 'text-slate-500');
+      });
+      document.getElementById(`form-${tab}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`tab-${tab}`);
+      activeBtn.classList.add('border-itc-navy', 'text-itc-navy');
+      activeBtn.classList.remove('border-transparent', 'text-slate-500');
+      if (tab === 'check') renderAccountsDirectory();
+    }
+
+    function autofillMatthew() {
+      switchAuthTab('login');
+      document.getElementById('login-email').value = 'matthew.yao@itc.student.edu.ph';
+      document.getElementById('login-password').value = '123123123';
+      showToast('Preset Loaded', 'Matthew Yao credentials ready. Click Sign In.', 'info');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim().toLowerCase();
+      const password = document.getElementById('login-password').value;
+      const errBox = document.getElementById('login-error');
+      errBox.classList.add('hidden');
+
+      const user = users.find(u => u.email.toLowerCase() === email);
+      if (!user) {
+        errBox.textContent = 'Account not found. Please register via Gmail or verify your email address.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (user.password !== password) {
+        errBox.textContent = 'Incorrect password. Please try again.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (user.status === 'pending') {
+        errBox.innerHTML = `Your Gmail registration is <strong>Pending Approval</strong> from <code>${APPROVER_EMAIL}</code>. Open the Registrar Approval Inbox at the top right to approve it now.`;
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (user.status === 'rejected') {
+        errBox.textContent = 'Your registration request was declined by the Registrar.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      currentUserId = user.id;
+      localStorage.setItem('itc_portal_current_user_id', currentUserId);
+      enterPortal();
+      showToast('Welcome to ITC', `Signed in as ${user.name} (${user.id})`, 'success');
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const program = document.getElementById('reg-program').value;
+      const yearLevel = document.getElementById('reg-year').value;
+      const paymentPlan = document.getElementById('reg-payment-plan').value;
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const password = document.getElementById('reg-password').value;
+
+      if (!email.endsWith('@gmail.com')) {
+        showToast('Gmail Required', 'Please use a valid @gmail.com address for new student registration.', 'warning');
+        return;
+      }
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        showToast('Already Registered', 'This Gmail address is already registered. Check its status in the Status tab.', 'warning');
+        switchAuthTab('check');
+        document.getElementById('check-email-input').value = email;
+        checkAccountStatus();
+        return;
+      }
+
+      // Generate brand-new individualized academic & tuition ledger for this student
+      const freshRecord = createStudentAcademicRecord(program, paymentPlan);
+      const remainingBalance = freshRecord.tuition.totalAssessment - freshRecord.tuition.paidAmount;
+
+      const newStudent = {
+        id: '2026-' + Math.floor(10500 + Math.random() * 8999),
+        name,
+        email,
+        password,
+        program,
+        yearLevel,
+        status: 'pending',
+        registeredAt: new Date().toLocaleString(),
+        academicRecord: freshRecord
+      };
+
+      users.push(newStudent);
+      saveUsers();
+
+      // Trigger mailto dispatch to tsm.azrael1128@gmail.com
+      const subject = encodeURIComponent(`[ITC Portal] New Student Registration & Ledger Created: ${name}`);
+      const body = encodeURIComponent(
+        `Hello ITC Registrar (${APPROVER_EMAIL}),
+
+` +
+        `A new student has registered via Gmail and generated their initial academic & tuition record:
+
+` +
+        `• Student Name: ${name}
+` +
+        `• Student ID: ${newStudent.id}
+` +
+        `• Gmail Account: ${email}
+` +
+        `• Degree Program: ${program} (${yearLevel})
+` +
+        `• Enrolled Subjects: ${freshRecord.subjects.length} courses (${freshRecord.subjects.reduce((s, c) => s + c.units, 0)} units)
+` +
+        `• Pending eLMS Tasks: ${freshRecord.assignments.length} deliverables
+` +
+        `• Tuition Assessment: PHP ${freshRecord.tuition.totalAssessment.toLocaleString()} (Unsettled Balance: PHP ${remainingBalance.toLocaleString()})
+` +
+        `• Submitted: ${newStudent.registeredAt}
+
+` +
+        `Please approve this account in the ITC Registrar Approval Inbox.
+
+` +
+        `Lux in Domino,
+ITC Automated Admissions System`
+      );
+      window.open(`mailto:${APPROVER_EMAIL}?subject=${subject}&body=${body}`, '_blank');
+
+      e.target.reset();
+      showToast(
+        'Records Created & Mail Sent',
+        `New academic ledger (${freshRecord.subjects.length} subjects, ${freshRecord.assignments.length} pending tasks, ₱${remainingBalance.toLocaleString()} unpaid balance) created and sent to ${APPROVER_EMAIL}.`,
+        'success'
+      );
+      openAdminInboxModal();
+    }
+
+    function checkAccountStatus() {
+      const email = document.getElementById('check-email-input').value.trim().toLowerCase();
+      const box = document.getElementById('check-result-box');
+      if (!email) return;
+
+      const user = users.find(u => u.email.toLowerCase() === email);
+      box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800', 'bg-amber-50', 'border-amber-200', 'text-amber-800', 'bg-red-50', 'border-red-200', 'text-red-800');
+
+      if (!user) {
+        box.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+        box.innerHTML = `<strong>Not Found:</strong> No account registered under <code>${email}</code>.`;
+      } else if (user.status === 'approved') {
+        box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <strong>Approved &amp; Active:</strong> ${user.name} (${user.id}) • ${user.program} is cleared to sign in.
+            </div>
+            <button onclick="quickFillApproved('${user.email}', '${user.password}')" class="px-3 py-1 bg-emerald-700 text-white rounded text-xs font-semibold hover:bg-emerald-800 shrink-0">
+              Sign In Now
+            </button>
+          </div>
+        `;
+      } else if (user.status === 'pending') {
+        box.classList.add('bg-amber-50', 'border-amber-200', 'text-amber-800');
+        box.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <strong>Pending Registrar Approval:</strong> Awaiting confirmation from <code>${APPROVER_EMAIL}</code>.
+            </div>
+            <button onclick="openAdminInboxModal()" class="px-3 py-1 bg-amber-600 text-white rounded text-xs font-semibold hover:bg-amber-700 shrink-0">
+              Review in Inbox
+            </button>
+          </div>
+        `;
+      } else {
+        box.classList.add('bg-red-50', 'border-red-200', 'text-red-800');
+        box.innerHTML = `<strong>Declined:</strong> Registration for ${user.name} was not approved.`;
+      }
+    }
+
+    function quickFillApproved(email, pass) {
+      switchAuthTab('login');
+      document.getElementById('login-email').value = email;
+      document.getElementById('login-password').value = pass;
+    }
+
+    function renderAccountsDirectory() {
+      const container = document.getElementById('accounts-directory-list');
+      if (!container) return;
+      container.innerHTML = users.map(u => {
+        const rec = u.academicRecord;
+        const bal = rec ? (rec.tuition.totalAssessment - rec.tuition.paidAmount) : 0;
+        const badge = u.status === 'approved'
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">APPROVED</span>'
+          : u.status === 'pending'
+          ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">PENDING</span>'
+          : '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-800">DECLINED</span>';
+        return `
+          <div class="p-2.5 flex items-center justify-between text-xs hover:bg-slate-50">
+            <div>
+              <div class="font-semibold text-slate-800">${u.name} <span class="text-slate-400 font-mono">(${u.id})</span></div>
+              <div class="text-slate-500 font-mono text-[11px]">${u.email} • ${u.program}</div>
+              <div class="text-[10px] text-amber-700 font-medium">Unpaid Balance: ₱${bal.toLocaleString('en-PH', {minimumFractionDigits: 2})}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              ${badge}
+              ${u.status === 'approved' ? `<button onclick="quickFillApproved('${u.email}', '${u.password}')" class="text-itc-royal font-semibold hover:underline">Use</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updatePendingBadges() {
+      const pendingCount = users.filter(u => u.status === 'pending').length;
+      const topBadge = document.getElementById('pending-badge-top');
+      const sideBadge = document.getElementById('pending-badge-side');
+      if (topBadge) topBadge.textContent = pendingCount;
+      if (sideBadge) sideBadge.textContent = pendingCount;
+    }
+
+    function openAdminInboxModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      renderAdminInbox();
+    }
+
+    function closeAdminInboxModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    function renderAdminInbox() {
+      const list = document.getElementById('admin-inbox-list');
+      const gmailUsers = users.filter(u => u.email !== 'matthew.yao@itc.student.edu.ph');
+      if (gmailUsers.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-8 text-slate-500 text-xs border border-dashed border-slate-300 rounded-xl">
+            No new Gmail registration requests yet. Switch to the <strong>Register via Gmail</strong> tab to create a new student account &amp; academic record.
+          </div>
+        `;
+        return;
+      }
+      list.innerHTML = gmailUsers.slice().reverse().map(u => {
+        const rec = u.academicRecord;
+        const bal = rec ? (rec.tuition.totalAssessment - rec.tuition.paidAmount) : 0;
+        const tasksCount = rec ? rec.assignments.filter(a => a.status === 'Pending').length : 0;
+        return `
+          <div class="p-4 rounded-xl border ${u.status === 'pending' ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-white'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-itc-navy">${u.name}</span>
+                <span class="text-[11px] font-mono text-slate-500">(${u.id})</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                  u.status === 'approved' ? 'bg-emerald-100 text-emerald-800' :
+                  u.status === 'pending' ? 'bg-amber-200 text-amber-900' : 'bg-red-100 text-red-800'
+                }">${u.status}</span>
+              </div>
+              <div class="text-xs font-mono text-slate-700">From: ${u.email} → To: ${APPROVER_EMAIL}</div>
+              <div class="text-[11px] text-slate-500">${u.program} (${u.yearLevel}) • Registered ${u.registeredAt}</div>
+              <div class="text-[11px] text-itc-royal font-medium">
+                Ledger: ${rec.subjects.length} Subjects • ${tasksCount} Pending Tasks • Unpaid Balance: ₱${bal.toLocaleString('en-PH', {minimumFractionDigits: 2})}
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              ${u.status === 'pending' ? `
+                <button onclick="decideRegistration('${u.email}', 'approved')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-sm transition">
+                  ✓ Approve Login
+                </button>
+                <button onclick="decideRegistration('${u.email}', 'rejected')" class="px-3 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 text-xs font-semibold transition">
+                  Decline
+                </button>
+              ` : `
+                <button onclick="quickFillApproved('${u.email}', '${u.password}'); closeAdminInboxModal();" class="px-3 py-1.5 rounded-lg bg-itc-navy text-white text-xs font-semibold hover:bg-itc-royal">
+                  Fill Login
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function decideRegistration(email, decision) {
+      const idx = users.findIndex(u => u.email === email);
+      if (idx === -1) return;
+      users[idx].status = decision;
+      saveUsers();
+      renderAdminInbox();
+      showToast(
+        decision === 'approved' ? 'Login Approved' : 'Registration Declined',
+        `${users[idx].name} (${email}) status updated to ${decision.toUpperCase()}.`,
+        decision === 'approved' ? 'success' : 'error'
+      );
+    }
+
+    // =========================================================================
+    // PORTAL NAVIGATION & RENDERING (PER-STUDENT RECORD)
+    // =========================================================================
+    function updateTopbarBalancePill() {
+      const user = getActiveUser();
+      if (!user) return;
+      const t = user.academicRecord.tuition;
+      const balance = Math.max(0, t.totalAssessment - t.paidAmount);
+      const pill = document.getElementById('topbar-balance-pill');
+      if (balance > 0) {
+        pill.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold';
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Unsettled Tuition: ₱${balance.toLocaleString('en-PH', {minimumFractionDigits: 2})}`;
+      } else {
+        pill.className = 'hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-semibold';
+        pill.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Tuition Fully Paid`;
+      }
+    }
+
+    function enterPortal() {
+      const user = getActiveUser();
+      if (!user) return;
+
+      document.getElementById('auth-view').classList.add('hidden');
+      document.getElementById('portal-view').classList.remove('hidden');
+
+      const initials = user.name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('sidebar-avatar').textContent = initials;
+      document.getElementById('sidebar-student-name').textContent = user.name;
+      document.getElementById('sidebar-student-id').textContent = `ID: ${user.id}`;
+      document.getElementById('sidebar-student-program').textContent = `${user.program} • ${user.yearLevel}`;
+      document.getElementById('topbar-email').textContent = user.email;
+      updateTopbarBalancePill();
+
+      navigatePortal(currentTab);
+    }
+
+    function handleLogout() {
+      currentUserId = null;
+      localStorage.removeItem('itc_portal_current_user_id');
+      document.getElementById('portal-view').classList.add('hidden');
+      document.getElementById('auth-view').classList.remove('hidden');
+      showToast('Signed Out', 'You have safely logged out of the ITC Student Portal.', 'info');
+    }
+
+    function toggleMobileSidebar() {
+      const sb = document.getElementById('portal-sidebar');
+      sb.classList.toggle('hidden');
+      sb.classList.toggle('fixed');
+      sb.classList.toggle('inset-y-0');
+      sb.classList.toggle('left-0');
+    }
+
+    function navigatePortal(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('nav-active'));
+      const activeNav = document.getElementById(`nav-${tab}`);
+      if (activeNav) activeNav.classList.add('nav-active');
+
+      const sb = document.getElementById('portal-sidebar');
+      if (sb.classList.contains('fixed')) toggleMobileSidebar();
+
+      const titles = {
+        dashboard: 'Student Dashboard & Overview',
+        elms: 'eLMS Courseware & Assignments',
+        grades: 'Academic Grades & QPI Standing',
+        subjects: 'Enrolled Courses & Class Schedule',
+        tuition: 'Tuition Assessment & Account Balance'
+      };
+      document.getElementById('page-title').textContent = titles[tab] || 'Dashboard';
+
+      const container = document.getElementById('portal-content');
+      container.innerHTML = '';
+
+      if (tab === 'dashboard') renderDashboard(container);
+      else if (tab === 'elms') renderELMS(container);
+      else if (tab === 'grades') renderGrades(container);
+      else if (tab === 'subjects') renderSubjects(container);
+      else if (tab === 'tuition') renderTuition(container);
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. DASHBOARD / HOME
+    // -------------------------------------------------------------------------
+    function renderDashboard(container) {
+      const user = getActiveUser();
+      const rec = user.academicRecord;
+      const remainingBalance = Math.max(0, rec.tuition.totalAssessment - rec.tuition.paidAmount);
+      const pendingTasks = rec.assignments.filter(a => a.status === 'Pending');
+      const totalUnits = rec.subjects.reduce((sum, s) => sum + s.units, 0);
+
+      container.innerHTML = `
+        <div class="fade-in space-y-6">
+          <!-- Hero Welcome Banner -->
+          <div class="ateneo-hero-bg rounded-2xl p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-itc-gold/40 text-itc-gold text-xs font-semibold mb-3">
+                <span>1st Semester, AY 2026–2027</span> • <span>${rec.honors}</span>
+              </div>
+              <h1 class="font-serif text-2xl sm:text-3xl font-bold">Welcome back, ${user.name}!</h1>
+              <p class="text-slate-200 text-sm mt-1.5 max-w-2xl">
+                Student No. <span class="font-mono text-itc-goldLight">${user.id}</span> • ${user.program} (${user.yearLevel}). You have <strong class="text-white">${pendingTasks.length} pending eLMS deliverables</strong> and an unpaid tuition balance of <strong class="text-itc-goldLight">₱${remainingBalance.toLocaleString('en-PH', {minimumFractionDigits: 2})}</strong>.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+              <button onclick="navigatePortal('elms')" class="px-4 py-2.5 rounded-xl bg-itc-gold text-itc-dark font-semibold text-xs hover:bg-amber-300 transition shadow">
+                Open eLMS Modules
+              </button>
+              <button onclick="navigatePortal('tuition')" class="px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs border border-white/20 transition">
+                Settle Balance
+              </button>
+            </div>
+          </div>
+
+          <!-- Key Metrics Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card p-5 rounded-2xl shadow-sm">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cumulative QPI</div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span class="font-serif text-3xl font-bold text-itc-navy">${rec.cumulativeQPI}</span>
+                <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Active Standing</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">Out of 4.00 Grading Scale</div>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl shadow-sm">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Enrolled Load</div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span class="font-serif text-3xl font-bold text-itc-navy">${totalUnits}.0</span>
+                <span class="text-xs font-semibold text-itc-royal bg-blue-50 px-2 py-0.5 rounded">${rec.subjects.length} Courses</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1">${user.program}</div>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl shadow-sm">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pending Tasks</div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span class="font-serif text-3xl font-bold text-itc-navy">${pendingTasks.length}</span>
+                <span class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded">Action Required</span>
+              </div>
+              <div class="text-[11px] text-slate-500 mt-1 truncate">${pendingTasks[0] ? 'Next: ' + pendingTasks[0].course + ' Deliverable' : 'All tasks turned in'}</div>
+            </div>
+
+            <div class="glass-card p-5 rounded-2xl shadow-sm border ${remainingBalance > 0 ? 'border-amber-300' : 'border-emerald-200'}">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Tuition Balance</div>
+              <div class="mt-2 flex items-baseline justify-between">
+                <span class="font-serif text-2xl font-bold ${remainingBalance > 0 ? 'text-amber-700' : 'text-emerald-700'}">₱${remainingBalance.toLocaleString('en-PH', {minimumFractionDigits: 2})}</span>
+              </div>
+              <div class="text-[11px] ${remainingBalance > 0 ? 'text-amber-700 font-medium' : 'text-emerald-600'} mt-1">
+                ${remainingBalance > 0 ? 'Not yet fully paid • Due Dec 14' : 'Fully Paid & Cleared'}
+              </div>
+            </div>
+          </div>
+
+          <!-- Two-Column Schedule & University Bulletins -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 glass-card rounded-2xl p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-lg font-bold text-itc-navy">Enrolled Class Schedule</h3>
+                <button onclick="navigatePortal('subjects')" class="text-xs font-semibold text-itc-royal hover:underline">Full Timetable →</button>
+              </div>
+              <div class="space-y-3">
+                ${rec.subjects.map(sub => `
+                  <div class="p-3.5 rounded-xl border border-slate-100 bg-slate-50/70 hover:bg-white hover:border-itc-navy/20 transition flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded bg-itc-navy text-white font-mono text-xs font-semibold">${sub.code}</span>
+                        <span class="font-semibold text-sm text-slate-800">${sub.title}</span>
+                      </div>
+                      <div class="text-xs text-slate-500 mt-1">${sub.instructor} • Room <strong class="text-slate-700">${sub.room}</strong></div>
+                    </div>
+                    <div class="text-xs font-mono font-semibold text-itc-royal bg-blue-50 px-3 py-1.5 rounded-lg self-start sm:self-center">
+                      ${sub.schedule}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 glass-card rounded-2xl p-6 shadow-sm">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-serif text-lg font-bold text-itc-navy">ITC Campus Bulletins</h3>
+                <span class="text-xs text-slate-400">Official Memo</span>
+              </div>
+              <div class="space-y-4">
+                ${rec.announcements.map(ann => `
+                  <div class="border-l-2 border-itc-gold pl-3.5 py-0.5">
+                    <div class="flex items-center justify-between text-[11px] mb-1">
+                      <span class="font-bold text-itc-royal tracking-wider">${ann.tag}</span>
+                      <span class="text-slate-400">${ann.date}</span>
+                    </div>
+                    <h4 class="font-semibold text-sm text-slate-800">${ann.title}</h4>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">${ann.body}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 2. eLMS MANAGEMENT
+    // -------------------------------------------------------------------------
+    function renderELMS(container) {
+      const rec = getActiveUser().academicRecord;
+      container.innerHTML = `
+        <div class="fade-in space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-serif text-xl font-bold text-itc-navy">Active Learning Modules</h3>
+                <span class="text-xs text-slate-500">${rec.modules.filter(m => m.completed).length} of ${rec.modules.length} Completed</span>
+              </div>
+
+              ${rec.modules.map((mod, index) => `
+                <div class="glass-card rounded-2xl p-5 shadow-sm border-l-4 ${mod.completed ? 'border-l-emerald-500' : 'border-l-itc-gold'}">
+                  <div class="flex items-start justify-between gap-3">
+                    <div>
+                      <div class="flex items-center gap-2 mb-1">
+                        <span class="px-2 py-0.5 rounded bg-itc-navy text-white font-mono text-xs font-semibold">${mod.course}</span>
+                        <span class="text-xs font-semibold text-slate-500">${mod.week}</span>
+                      </div>
+                      <h4 class="font-serif text-lg font-bold text-slate-800">${mod.title}</h4>
+                    </div>
+                    <button onclick="toggleModuleComplete(${index})" class="px-3 py-1 rounded-full text-xs font-semibold border transition ${
+                      mod.completed
+                        ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                        : 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-itc-navy hover:text-white'
+                    }">
+                      ${mod.completed ? '✓ Completed' : 'Mark Complete'}
+                    </button>
+                  </div>
+                  <p class="text-xs text-slate-600 mt-2 leading-relaxed">${mod.summary}</p>
+                  <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                    <span class="text-slate-500 font-medium">📚 ${mod.readings}</span>
+                    <button onclick="openModuleReader(${index})" class="text-itc-royal font-semibold hover:underline">Open Lecture Notes →</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <h3 class="font-serif text-xl font-bold text-itc-navy">Pending Tasks &amp; Turn-In</h3>
+              <div class="space-y-3">
+                ${rec.assignments.map((asg, idx) => {
+                  const isPending = asg.status === 'Pending';
+                  return `
+                    <div class="glass-card rounded-2xl p-5 shadow-sm space-y-3">
+                      <div class="flex items-center justify-between">
+                        <span class="px-2 py-0.5 rounded bg-blue-50 text-itc-royal font-mono text-xs font-bold">${asg.course}</span>
+                        <span class="text-xs font-semibold ${isPending ? 'text-amber-700 bg-amber-50' : 'text-emerald-700 bg-emerald-50'} px-2.5 py-0.5 rounded-full">
+                          ${asg.status}
+                        </span>
+                      </div>
+                      <div>
+                        <h4 class="font-semibold text-sm text-slate-800">${asg.title}</h4>
+                        <div class="text-xs text-slate-500 mt-1">Due: <strong class="text-slate-700">${asg.due}</strong> • ${asg.points}</div>
+                      </div>
+                      ${isPending ? `
+                        <button onclick="openSubmitAssignmentModal(${idx})" class="w-full py-2 rounded-lg bg-itc-navy hover:bg-itc-royal text-white text-xs font-semibold transition">
+                          Submit Deliverable
+                        </button>
+                      ` : `
+                        <div class="text-xs text-emerald-700 bg-emerald-50/70 p-2 rounded-lg border border-emerald-100 text-center font-medium">
+                          Turned in via ITC eLMS Repository
+                        </div>
+                      `}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleModuleComplete(index) {
+      const rec = getActiveUser().academicRecord;
+      rec.modules[index].completed = !rec.modules[index].completed;
+      saveUsers();
+      renderELMS(document.getElementById('portal-content'));
+      showToast('eLMS Updated', 'Module progress saved to your student record.', 'info');
+    }
+
+    function openModuleReader(index) {
+      const mod = getActiveUser().academicRecord.modules[index];
+      document.getElementById('detail-modal-title').textContent = `${mod.course}: ${mod.title}`;
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="space-y-3">
+          <div class="text-xs font-semibold text-itc-royal uppercase tracking-wider">${mod.week} • Instructional Module</div>
+          <p class="leading-relaxed">${mod.summary}</p>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="font-semibold text-xs text-slate-800">Required Readings &amp; Media:</div>
+            <div class="text-xs text-slate-600">${mod.readings}</div>
+          </div>
+          <p class="text-xs text-slate-500">
+            Key Learning Outcome: Students will analyze formal models, implement verified solutions, and evaluate architectural trade-offs.
+          </p>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function openSubmitAssignmentModal(index) {
+      const user = getActiveUser();
+      const asg = user.academicRecord.assignments[index];
+      const slug = user.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      document.getElementById('detail-modal-title').textContent = `Submit: ${asg.course}`;
+      document.getElementById('detail-modal-body').innerHTML = `
+        <form onsubmit="submitAssignment(event, ${index})" class="space-y-4">
+          <div>
+            <div class="font-semibold text-slate-800">${asg.title}</div>
+            <div class="text-xs text-slate-500">Due: ${asg.due} • Max Score: ${asg.points}</div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Repository / Cloud Link or File Name</label>
+            <input type="text" required placeholder="https://github.com/${slug}/${asg.course.toLowerCase().replace(/\s+/g, '')}-submission"
+              class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-itc-navy" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Submission Notes</label>
+            <textarea rows="3" placeholder="Optional notes for your professor..."
+              class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-itc-navy"></textarea>
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-itc-navy hover:bg-itc-royal text-white font-semibold text-xs">
+            Confirm &amp; Upload Submission
+          </button>
+        </form>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function submitAssignment(e, index) {
+      e.preventDefault();
+      const rec = getActiveUser().academicRecord;
+      rec.assignments[index].status = 'Submitted (Pending Grading)';
+      saveUsers();
+      closeDetailModal();
+      renderELMS(document.getElementById('portal-content'));
+      showToast('Deliverable Submitted', `Your work for ${rec.assignments[index].course} has been recorded.`, 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. GRADES & QPI
+    // -------------------------------------------------------------------------
+    function renderGrades(container) {
+      const rec = getActiveUser().academicRecord;
+      const isCurrent = selectedSemester === '1st Sem AY 2026-2027';
+      const rows = isCurrent ? rec.subjects : rec.pastGrades;
+
+      const totalUnits = rows.reduce((acc, r) => acc + r.units, 0);
+      const weightedSum = rows.reduce((acc, r) => acc + (parseFloat(r.grade) * r.units), 0);
+      const semQPI = (weightedSum / totalUnits).toFixed(2);
+
+      container.innerHTML = `
+        <div class="fade-in space-y-6">
+          <div class="glass-card p-6 rounded-2xl shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Academic Term</label>
+              <select onchange="changeSemester(this.value)" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-itc-navy outline-none focus:ring-2 focus:ring-itc-navy">
+                <option value="1st Sem AY 2026-2027" ${isCurrent ? 'selected' : ''}>1st Semester, AY 2026–2027 (Current)</option>
+                <option value="2nd Sem AY 2025-2026" ${!isCurrent ? 'selected' : ''}>2nd Semester, AY 2025–2026</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-6">
+              <div>
+                <div class="text-xs text-slate-500">Term Units</div>
+                <div class="font-serif text-2xl font-bold text-slate-800">${totalUnits}.0</div>
+              </div>
+              <div class="h-10 w-px bg-slate-200"></div>
+              <div>
+                <div class="text-xs text-slate-500">Semester QPI</div>
+                <div class="font-serif text-3xl font-bold text-itc-navy">${semQPI}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card rounded-2xl shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-itc-navy text-white text-xs uppercase tracking-wider">
+                    <th class="py-3.5 px-6">Course Code</th>
+                    <th class="py-3.5 px-6">Descriptive Title</th>
+                    <th class="py-3.5 px-6 text-center">Units</th>
+                    <th class="py-3.5 px-6 text-center">Advisory / Final Grade</th>
+                    <th class="py-3.5 px-6 text-right">Remarks</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100 text-sm">
+                  ${rows.map(r => `
+                    <tr class="hover:bg-slate-50/80 transition">
+                      <td class="py-4 px-6 font-mono font-bold text-itc-navy">${r.code}</td>
+                      <td class="py-4 px-6 font-medium text-slate-800">${r.title}</td>
+                      <td class="py-4 px-6 text-center text-slate-600">${r.units}.0</td>
+                      <td class="py-4 px-6 text-center">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-blue-50 text-itc-navy font-bold font-mono">${r.grade}</span>
+                      </td>
+                      <td class="py-4 px-6 text-right">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">
+                          ${r.remarks || 'In Progress • Honors'}
+                        </span>
+                      </td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function changeSemester(val) {
+      selectedSemester = val;
+      renderGrades(document.getElementById('portal-content'));
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. ENROLLED SUBJECTS
+    // -------------------------------------------------------------------------
+    function renderSubjects(container) {
+      const user = getActiveUser();
+      const rec = user.academicRecord;
+      const totalUnits = rec.subjects.reduce((sum, s) => sum + s.units, 0);
+
+      container.innerHTML = `
+        <div class="fade-in space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-itc-navy">Officially Enrolled Courses (${totalUnits} Units)</h3>
+              <p class="text-xs text-slate-500">1st Semester, AY 2026–2027 • ${user.program} • Form #REG-${user.id}</p>
+            </div>
+            <div class="inline-flex rounded-xl bg-white p-1 border border-slate-200 shadow-sm">
+              <button onclick="setSubjectView('cards')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${subjectViewMode === 'cards' ? 'bg-itc-navy text-white' : 'text-slate-600 hover:text-itc-navy'}">
+                Course Cards
+              </button>
+              <button onclick="setSubjectView('table')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${subjectViewMode === 'table' ? 'bg-itc-navy text-white' : 'text-slate-600 hover:text-itc-navy'}">
+                Schedule Matrix
+              </button>
+            </div>
+          </div>
+
+          ${subjectViewMode === 'cards' ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              ${rec.subjects.map((sub, i) => `
+                <div class="glass-card rounded-2xl p-6 shadow-sm hover:shadow-md transition border-t-4 border-t-itc-navy flex flex-col justify-between">
+                  <div>
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="px-2.5 py-1 rounded-md bg-itc-navy text-white font-mono text-xs font-bold">${sub.code}</span>
+                      <span class="text-xs font-semibold text-itc-gold bg-itc-dark px-2.5 py-0.5 rounded-full">${sub.units} Units</span>
+                    </div>
+                    <h4 class="font-serif text-lg font-bold text-slate-800 mt-2">${sub.title}</h4>
+                    <div class="mt-3 space-y-1.5 text-xs text-slate-600">
+                      <div>👤 <strong>Instructor:</strong> ${sub.instructor}</div>
+                      <div>🕒 <strong>Schedule:</strong> ${sub.schedule}</div>
+                      <div>🏛️ <strong>Room / Venue:</strong> ${sub.room}</div>
+                    </div>
+                  </div>
+                  <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+                    <span class="text-xs text-slate-500">Current Standing: <strong class="text-itc-navy">${sub.percentage}</strong></span>
+                    <button onclick="openSyllabusModal(${i})" class="text-xs font-semibold text-itc-royal hover:underline">View Syllabus →</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="glass-card rounded-2xl shadow-sm overflow-hidden">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-itc-navy text-white text-xs uppercase tracking-wider">
+                      <th class="py-3.5 px-5">Code</th>
+                      <th class="py-3.5 px-5">Subject Title</th>
+                      <th class="py-3.5 px-5">Schedule</th>
+                      <th class="py-3.5 px-5">Room</th>
+                      <th class="py-3.5 px-5">Instructor</th>
+                      <th class="py-3.5 px-5 text-center">Units</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100 text-xs">
+                    ${rec.subjects.map(sub => `
+                      <tr class="hover:bg-slate-50">
+                        <td class="py-3.5 px-5 font-mono font-bold text-itc-navy">${sub.code}</td>
+                        <td class="py-3.5 px-5 font-semibold text-slate-800">${sub.title}</td>
+                        <td class="py-3.5 px-5 font-mono text-itc-royal">${sub.schedule}</td>
+                        <td class="py-3.5 px-5 font-medium">${sub.room}</td>
+                        <td class="py-3.5 px-5 text-slate-600">${sub.instructor}</td>
+                        <td class="py-3.5 px-5 text-center font-bold">${sub.units}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function setSubjectView(mode) {
+      subjectViewMode = mode;
+      renderSubjects(document.getElementById('portal-content'));
+    }
+
+    function openSyllabusModal(index) {
+      const sub = getActiveUser().academicRecord.subjects[index];
+      document.getElementById('detail-modal-title').textContent = `${sub.code} — Course Syllabus`;
+      document.getElementById('detail-modal-body').innerHTML = `
+        <div class="space-y-3">
+          <div class="font-serif text-lg font-bold text-itc-navy">${sub.title}</div>
+          <div class="text-xs text-slate-500">Faculty: <strong>${sub.instructor}</strong> • ${sub.schedule} (${sub.room})</div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs leading-relaxed">
+            <strong>Course Description:</strong><br/>${sub.syllabus}
+          </div>
+          <div class="text-xs text-slate-600">
+            <strong>Grading System:</strong> Quizzes &amp; Labs (30%), Midterm Exam (25%), Final Project (25%), Final Exam (20%).
+          </div>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. TUITION / BALANCE
+    // -------------------------------------------------------------------------
+    function renderTuition(container) {
+      const t = getActiveUser().academicRecord.tuition;
+      const balance = Math.max(0, t.totalAssessment - t.paidAmount);
+
+      container.innerHTML = `
+        <div class="fade-in space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="glass-card p-6 rounded-2xl shadow-sm">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Semester Assessment</div>
+              <div class="font-serif text-3xl font-bold text-itc-navy mt-2">₱${t.totalAssessment.toLocaleString('en-PH', {minimumFractionDigits: 2})}</div>
+              <div class="text-xs text-slate-500 mt-1">1st Semester, AY 2026–2027</div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl shadow-sm">
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Payments Credited</div>
+              <div class="font-serif text-3xl font-bold text-emerald-700 mt-2">₱${t.paidAmount.toLocaleString('en-PH', {minimumFractionDigits: 2})}</div>
+              <div class="text-xs text-emerald-600 mt-1">${t.paidAmount > 0 ? 'Official Receipts Verified' : 'No payments posted yet'}</div>
+            </div>
+
+            <div class="glass-card p-6 rounded-2xl shadow-sm border-2 ${balance > 0 ? 'border-amber-300' : 'border-emerald-300'}">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-400">Remaining Balance</div>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold uppercase ${balance > 0 ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+                  ${balance > 0 ? 'Not Fully Paid' : 'Fully Paid'}
+                </span>
+              </div>
+              <div class="font-serif text-3xl font-bold ${balance > 0 ? 'text-amber-700' : 'text-emerald-700'} mt-2">₱${balance.toLocaleString('en-PH', {minimumFractionDigits: 2})}</div>
+              <div class="mt-3">
+                ${balance > 0 ? `
+                  <button onclick="openPaymentModal(${balance})" class="w-full py-2 rounded-lg bg-itc-navy hover:bg-itc-royal text-white text-xs font-semibold transition">
+                    Pay Online Now
+                  </button>
+                ` : `
+                  <span class="inline-block text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">✓ Account Fully Settled</span>
+                `}
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 glass-card rounded-2xl p-6 shadow-sm">
+              <h3 class="font-serif text-lg font-bold text-itc-navy mb-4">Assessment Breakdown</h3>
+              <div class="divide-y divide-slate-100 text-sm">
+                ${t.breakdown.map(b => `
+                  <div class="py-3 flex items-center justify-between">
+                    <span class="text-slate-600">${b.item}</span>
+                    <span class="font-mono font-semibold text-slate-800">₱${b.amount.toLocaleString('en-PH', {minimumFractionDigits: 2})}</span>
+                  </div>
+                `).join('')}
+                <div class="py-3 flex items-center justify-between font-bold text-itc-navy text-base">
+                  <span>Total Assessment</span>
+                  <span class="font-mono">₱${t.totalAssessment.toLocaleString('en-PH', {minimumFractionDigits: 2})}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 glass-card rounded-2xl p-6 shadow-sm">
+              <h3 class="font-serif text-lg font-bold text-itc-navy mb-4">Installment Payment Schedule</h3>
+              <div class="space-y-3">
+                ${t.installments.map((inst, idx) => {
+                  const cumulativeThreshold = t.installments.slice(0, idx + 1).reduce((s, item) => s + item.amount, 0);
+                  const isPaid = balance === 0 || t.paidAmount >= cumulativeThreshold;
+                  return `
+                    <div class="p-4 rounded-xl border ${isPaid ? 'border-emerald-200 bg-emerald-50/40' : 'border-amber-200 bg-amber-50/40'} flex items-center justify-between">
+                      <div>
+                        <div class="font-semibold text-sm text-slate-800">${inst.term}</div>
+                        <div class="text-xs text-slate-500 mt-0.5">Due Date: ${inst.due}</div>
+                      </div>
+                      <div class="text-right">
+                        <div class="font-mono font-bold text-sm text-slate-800">₱${inst.amount.toLocaleString('en-PH', {minimumFractionDigits: 2})}</div>
+                        <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase ${isPaid ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-200 text-amber-900'}">
+                          ${isPaid ? 'PAID' : 'UNPAID'}
+                        </span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openPaymentModal(balance) {
+      const user = getActiveUser();
+      document.getElementById('detail-modal-title').textContent = 'ITC Online Tuition Payment Gateway';
+      document.getElementById('detail-modal-body').innerHTML = `
+        <form onsubmit="processTuitionPayment(event)" class="space-y-4">
+          <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-itc-navy">
+            Student: <strong>${user.name}</strong> (${user.id})<br/>
+            Remaining Balance: <strong>₱${balance.toLocaleString('en-PH', {minimumFractionDigits: 2})}</strong>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Payment Channel</label>
+            <select class="w-full px-3.5 py-2 rounded-lg border border-slate-300 text-xs bg-white">
+              <option>BPI Online / Ateneo-ITC Bills Payment</option>
+              <option>GCash / Maya Institutional QR</option>
+              <option>Visa / Mastercard Credit or Debit</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Amount to Pay (PHP)</label>
+            <input id="pay-amount-input" type="number" step="0.01" min="500" max="${balance}" value="${balance}" required
+              class="w-full px-3.5 py-2 rounded-lg border border-slate-300 font-mono text-sm font-bold text-itc-navy" />
+          </div>
+          <button type="submit" class="w-full py-2.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs shadow">
+            Confirm &amp; Post Payment
+          </button>
+        </form>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function processTuitionPayment(e) {
+      e.preventDefault();
+      const amt = parseFloat(document.getElementById('pay-amount-input').value);
+      if (isNaN(amt) || amt <= 0) return;
+      const user = getActiveUser();
+      user.academicRecord.tuition.paidAmount += amt;
+      saveUsers();
+      updateTopbarBalancePill();
+      closeDetailModal();
+      renderTuition(document.getElementById('portal-content'));
+      showToast('Payment Posted', `₱${amt.toLocaleString('en-PH', {minimumFractionDigits: 2})} credited to ${user.name}'s ITC ledger.`, 'success');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    saveUsers();
+    if (getActiveUser()) {
+      enterPortal();
+    }
+  </script>
+</body>
+</html>
